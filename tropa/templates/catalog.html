@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Тропа — каталог снаряжения</title>
+</head>
+<body style="font-family: Calibri, sans-serif">
+    <h1>Тропа — каталог снаряжения</h1>
+    {% for product in products %}
+    <table style="background: {% if product.stock <= 3 %}#ff8080{% else %}#D2F6E7{% endif %}; margin-bottom: 8px; width: 540px">
+        <tr>
+            <td width="120"><img src="{% static product.image %}" alt="{{ product.product_name }}" width="110"></td>
+            <td>
+                <strong>{{ product.manufacturer.manufacturer_name }} | {{ product.product_name }}</strong><br>
+                Категория: {{ product.subcategory.category.category_name }}<br>
+                Количество: {% if product.stock > 5 %}много{% else %}мало{% endif %}<br>
+                Материал: {{ product.material.material_name }}
+            </td>
+            <td>{{ product.price }} ₽</td>
+        </tr>
+    </table>
+    {% empty %}
+    <p>Товаров нет.</p>
+    {% endfor %}
+</body>
+</html>
